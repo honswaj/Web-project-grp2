@@ -1,7 +1,90 @@
 /* Used by login.php and manage.php. Header/footer/table colours come from the shared styles. */
+* {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #3d322a;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background-color: #3d322a;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  justify-content: flex-start;
+  padding: 10px 20px;
+  border-top: #3dbce3 solid 7px;
+  border-bottom: #3dbce3 solid 7px;
+}
+
+.cornerLogo {
+  width: 80px;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+}
+
+.menu {
+  display: inline-block;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 800;
+  padding: 0.2em 0.6em;
+  border: 4px solid #3dbce3;
+  background-color: #dbd3ce;
+  color: #3d322a;
+}
+
+.nav a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 8px #2f2620;
+}
+
+.search {
+  display: flex;
+  gap: 6px;
+  justify-content: space-evenly;
+  margin-left: auto;
+}
+
+.search input {
+  padding: 8px 12px;
+  border: 1px solid #3d322a;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.search button {
+  padding: 8px 16px;
+  background: #5acede;
+  color: #3d322a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 .box { max-width: 1200px; margin: 30px auto; padding: 20px; background: #fff;
        border: 5px solid #3dbce3; }
-.box.narrow { max-width: 420px; }
+.box.narrow {
+  width: clamp(320px, 45%, 750px);
+  max-width: none;
+  margin: auto;
+}
+
 .box h1 { color: #3d322a; margin: 0 0 20px; }
 .titleRow { display: flex; justify-content: space-between; align-items: center; }
 .titleRow h1 { text-align: left; }
@@ -32,3 +115,56 @@ button.danger { background: #e63946; color: #fff; }
 .tableFact { font-size: 0.9rem; }
 .statusForm { display: flex; gap: 6px; }
 .statusForm select { padding: 4px; }
+
+.siteFooter {
+  background-color: #3d322a;
+  padding: 12px 2%;
+  margin-top: auto;
+}
+
+.siteFooter {
+  margin-top: auto;
+}
+
+.footerLinks {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  background-color: #dbd3ce;
+  border: #3dbce3 5px solid;
+  padding: 1.5%;
+}
+
+.footerLinks a {
+  color: #3d322a;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.footerLinks a:hover {
+  color: #3dbce3;
+}
+
+.footerLinks a:first-child {
+  text-align: left;
+  padding-left: 20px;
+  margin-left: 18%;
+}
+
+.footerLinks a:last-child {
+  text-align: right;
+  padding-right: 20px;
+  margin-right: 18%;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footerBottom p {
+  color: #dbd3ce;
+  margin: 0;
+}

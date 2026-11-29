@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $base       = '';
-$pageTitle  = 'HR login | Vinggroup';
+$pageTitle  = 'Login | Vinggroup';
 $pageStyles = ['styles/manage.css'];
 ?>
 <!DOCTYPE html>
@@ -64,7 +64,7 @@ $pageStyles = ['styles/manage.css'];
   <?php include __DIR__ . '/../includes/header.inc'; ?>
 
   <main class="box narrow">
-    <h1>HR manager login</h1>
+    <h1>Login</h1>
     <?php if ($error): ?><p class="msg err"><?= e($error) ?></p><?php endif; ?>
 
     <form method="post" action="login.php">

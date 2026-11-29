@@ -21,7 +21,12 @@ html, body {
 
 }
 
-
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #dbd3ce;
+}
 
 .nav a {
     text-decoration: none;
@@ -43,6 +48,7 @@ nav a:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 8px #2f2620;
 }
+
 * {
     font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     color: #3d322a;
