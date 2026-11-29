@@ -1,0 +1,34 @@
+/* Used by login.php and manage.php. Header/footer/table colours come from the shared styles. */
+.box { max-width: 1200px; margin: 30px auto; padding: 20px; background: #fff;
+       border: 5px solid #3dbce3; }
+.box.narrow { max-width: 420px; }
+.box h1 { color: #3d322a; margin: 0 0 20px; }
+.titleRow { display: flex; justify-content: space-between; align-items: center; }
+.titleRow h1 { text-align: left; }
+
+.field { display: flex; flex-direction: column; margin-bottom: 12px; }
+.field label { font-weight: 700; margin-bottom: 4px; }
+.field input, .field select { padding: 8px; border: 1px solid #3d322a; border-radius: 6px; font-size: 1rem; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 20px; }
+.filters .field { margin-bottom: 0; }
+.buttons { display: flex; gap: 8px; }
+
+button, .btn { padding: 8px 16px; background: #3dbce3; color: #3d322a; border: none;
+               border-radius: 6px; font-weight: 700; cursor: pointer; text-decoration: none;
+               font-size: 1rem; }
+button.secondary, .btn.secondary { background: #dbd3ce; }
+button.danger { background: #e63946; color: #fff; }
+
+.deleteForm { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+              padding: 12px; background: #eeeae7; margin-bottom: 20px; }
+.deleteForm input { padding: 8px; border: 1px solid #3d322a; border-radius: 6px; width: 90px; }
+
+.msg { padding: 10px; border-radius: 6px; font-weight: 700; }
+.msg.ok  { background: #d4f4dd; }
+.msg.err { background: #fbd5d8; }
+
+.tableWrap { overflow-x: auto; }
+.tableFact { font-size: 0.9rem; }
+.statusForm { display: flex; gap: 6px; }
+.statusForm select { padding: 4px; }
