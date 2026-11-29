@@ -119,16 +119,26 @@ if (strlen($in['other_skills']) > 2000) {
 $eoiNumber = null;
 if (!$errors) {
     try {
-        ensure_schema();
+ensure_schema();
         $stmt = db()->prepare(
             'INSERT INTO eoi (job_ref, first_name, last_name, dob, gender, street, suburb,
                               state, postcode, email, phone, skills, other_skills)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
-            strtoupper($in['job_ref']), $in['first_name'], $in['last_name'], $dobSql, $in['gender'],
-            $in['street'], $in['suburb'], $in['state'], $in['postcode'], $in['email'],
-            str_replace(' ', '', $in['phone']), implode(', ', $skills), $in['other_skills'],
+            strtoupper($in['job_ref']),
+            $in['first_name'],
+            $in['last_name'],
+            $dobSql,
+            $in['gender'],
+            $in['street'],
+            $in['suburb'],
+            $in['state'],
+            $in['postcode'],
+            $in['email'],
+            $cleanPhone,
+            implode(', ', $skillsLabels),
+            $in['other_skills'],
         ]);
         $eoiNumber = (int)db()->lastInsertId();
     } catch (PDOException $ex) {
