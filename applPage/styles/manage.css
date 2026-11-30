@@ -11,9 +11,10 @@ html, body {
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #dbd3ce;
 }
 
 .topbar {
@@ -108,7 +109,7 @@ button.danger { background: #e63946; color: #fff; }
 .deleteForm input { padding: 8px; border: 1px solid #3d322a; border-radius: 6px; width: 90px; }
 
 .msg { padding: 10px; border-radius: 6px; font-weight: 700; }
-.msg.ok  { background: #d4f4dd; }
+.msg.ok  { background: #dbd3ce; }
 .msg.err { background: #fbd5d8; }
 
 .tableWrap { overflow-x: auto; }
