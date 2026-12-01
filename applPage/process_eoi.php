@@ -167,8 +167,7 @@ $pageStyles = ['styles/confirmation.css'];
   <main class="content-container">
     <?php if ($eoiNumber): ?>
       <h1>Thank you for applying</h1>
-      <p>Your application was received. Your Expression of Interest number is
-         <strong>#<?= $eoiNumber ?></strong>. Please keep it for your records.</p>
+      <p>Your application was received.</p>
       <p>We will get in touch with you soon.</p>
     <?php else: ?>
       <h1>We couldn't submit your application</h1>
@@ -185,4 +184,3 @@ $pageStyles = ['styles/confirmation.css'];
   <?php include __DIR__ . '/../includes/footer.inc'; ?>
 </body>
 </html>
-
