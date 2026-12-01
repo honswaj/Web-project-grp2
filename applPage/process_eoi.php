@@ -38,7 +38,10 @@ $skills = array_values(array_intersect(
     array_map('clean', array_filter((array)($_POST['skills'] ?? []), 'is_string')),
     array_keys($allowedSkills)
 ));
-
+$skillsLabels = array_map(
+    fn(string $skill): string => $allowedSkills[$skill],
+    $skills
+);
 // Postcode ranges per state.
 function postcode_matches_state(string $state, string $pc): bool
 {
@@ -119,7 +122,7 @@ if (strlen($in['other_skills']) > 2000) {
 $eoiNumber = null;
 if (!$errors) {
     try {
-ensure_schema();
+        ensure_schema();
         $stmt = db()->prepare(
             'INSERT INTO eoi (job_ref, first_name, last_name, dob, gender, street, suburb,
                               state, postcode, email, phone, skills, other_skills)
@@ -136,12 +139,13 @@ ensure_schema();
             $in['state'],
             $in['postcode'],
             $in['email'],
-            $cleanPhone,
+            $in['phone'],
             implode(', ', $skillsLabels),
             $in['other_skills'],
         ]);
         $eoiNumber = (int)db()->lastInsertId();
-    } catch (PDOException $ex) {
+    } 
+    catch (PDOException $ex) {
         error_log('EOI insert failed: ' . $ex->getMessage());
         $errors[] = 'Sorry, we could not save your application. Please try again later.';
     }
@@ -181,3 +185,4 @@ $pageStyles = ['styles/confirmation.css'];
   <?php include __DIR__ . '/../includes/footer.inc'; ?>
 </body>
 </html>
+

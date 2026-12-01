@@ -37,7 +37,7 @@ $pageStyles = ['styles/apply.css'];
       <p style="font-weight: 600;">Questions before you apply? Email: <a href="mailto:WeAreTheRealVinggroup@gmail.com">WeAreTheRealVinggroup@gmail.com</a>.</p>
     </aside>
 
-    <form class="tablesInfo" action="confirmation.php" method="post" novalidate="novalidate">
+    <form class="tablesInfo" action="process_eoi.php" method="post" novalidate="novalidate">
 
       <fieldset class="jobno">
         <legend>The job</legend>
@@ -61,7 +61,7 @@ $pageStyles = ['styles/apply.css'];
  
         <div class="field">
           <label for="dob">Date of birth: </label>
-          <input type="text" id="dob" name="dob" placeholder="dd/mm/yyyy" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Use the format dd/mm/yyyy" autocomplete="bday">
+          <input type="text" id="dob" name="dob" placeholder="dd/mm/yyyy" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Use the format dd/mm/yyyy" autocomplete="bday" required>
         </div>
  
         <fieldset class="group">
