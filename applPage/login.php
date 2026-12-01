@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $base       = '';
-$pageTitle  = 'Login | Vinggroup';
+$pageTitle  = 'HR Login | Vinggroup';
 $pageStyles = ['styles/manage.css'];
 ?>
 <!DOCTYPE html>
