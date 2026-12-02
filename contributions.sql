@@ -185,3 +185,22 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `jobs`
+--
+CREATE TABLE jobs (
+    job_id INT AUTO_INCREMENT PRIMARY KEY,
+    job_ref CHAR(5) NOT NULL UNIQUE,
+    job_title VARCHAR(150) NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    salary_min INT NOT NULL,
+    salary_max INT NOT NULL,
+    currency VARCHAR(10) DEFAULT 'AUD',
+    reports_to VARCHAR(100),
+    description TEXT,
+    responsibilities TEXT,
+    requirements TEXT,
+    image_path VARCHAR(255)
+);

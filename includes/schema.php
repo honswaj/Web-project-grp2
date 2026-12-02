@@ -32,6 +32,21 @@ function ensure_schema(): void
         password_hash VARCHAR(255) NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    $pdo->exec("CREATE TABLE IF NOT EXISTS jobs (
+        job_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        job_ref CHAR(5) NOT NULL UNIQUE,
+        job_title VARCHAR(150) NOT NULL,
+        location VARCHAR(100) NOT NULL,
+        salary_min INT NOT NULL,
+        salary_max INT NOT NULL,
+        currency VARCHAR(10) DEFAULT 'AUD',
+        reports_to VARCHAR(100),
+        description TEXT,
+        responsibilities TEXT,
+        requirements TEXT,
+        image_path VARCHAR(255)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
     // First run only: create admin / admin for the marker.
     if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
         $stmt = $pdo->prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)');

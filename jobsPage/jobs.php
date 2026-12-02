@@ -7,6 +7,50 @@ $base       = '';
 $pageTitle  = 'Job Openings';
 $pageStyles = ['styles/jobs.css'];
 ?>
+<?php
+
+require_once __DIR__ . '/../includes/db.inc';
+require_once __DIR__ . '/../includes/schema.php';
+
+ensure_schema();
+
+$pdo = db();
+
+// Retrieve search keyword
+$search = trim($_GET['search'] ?? '');
+
+// Retrieve jobs
+if ($search !== '') {
+
+    $stmt = $pdo->prepare("
+        SELECT *
+        FROM jobs
+        WHERE job_title LIKE :search
+           OR job_ref LIKE :search
+           OR location LIKE :search
+           OR description LIKE :search
+    ");
+
+    $stmt->execute([
+        ':search' => '%' . $search . '%'
+    ]);
+
+} else {
+
+    $stmt = $pdo->query("
+        SELECT *
+        FROM jobs
+        ORDER BY job_id
+    ");
+}
+
+$jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$base       = '';
+$pageTitle  = 'Job Openings';
+$pageStyles = ['styles/jobs.css'];
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,80 +91,82 @@ $pageStyles = ['styles/jobs.css'];
     <main>
         <section class="job-listings">
 
-        <div class="jo1_containter">
-            <article class="box1">
-                <div class="job-text">
-                <h2 class="J">Job 1: Smart Transport Systems Analyst.</h2>
+            <?php if (count($jobs) > 0): ?>
 
-                 <aside class="job-aside">
-        <img class="jo1_img" src="images/analysis_transport.jpg" alt="Transport analysis">
-        <p>Melbourne, VIC<br>AUD $85,000 to $105,000</p>
-    </aside>
+                <?php foreach ($jobs as $job): ?>
+                    <div class="job_container">
+                        <article class="box1">
+                            <div class="job-text">
+                                <h2 class="J">
+                                    <?= htmlspecialchars($job['job_title']) ?>
+                                </h2>
+                                <aside class="job-aside">
+                                    <img
+                                        class="jo1_img"
+                                        src="<?= htmlspecialchars($job['image_path']) ?>"
+                                        alt="<?= htmlspecialchars($job['job_title']) ?>"
+                                    >
+                                    <p>
+                                        <?= htmlspecialchars($job['location']) ?>
+                                        <br>
 
-                <p><strong class="bold">Reports to:</strong> Transport Solutions Manager</p>
+                                        <?= htmlspecialchars($job['currency']) ?>
+                                        $<?= number_format($job['salary_min']) ?>
+                                        to
+                                        $<?= number_format($job['salary_max']) ?>
+                                    </p>
+                                </aside>
+                                <p>
+                                    <strong class="bold">Reports to:</strong>
+                                    <?= htmlspecialchars($job['reports_to']) ?>
+                                </p>
+                                <p>
+                                    <?= htmlspecialchars($job['description']) ?>
+                                </p>
+                                <h3>Responsibilities include:</h3>
+                                <ul>
+                                    <?php
+                                    $responsibilities = preg_split(
+                                        '/\r\n|\r|\n/',
+                                        $job['responsibilities']
+                                    );
+                                    ?>
+                                    <?php foreach ($responsibilities as $item): ?>
+                                        <?php if (trim($item) !== ''): ?>
+                                            <li>
+                                                <?= htmlspecialchars(trim($item)) ?>
+                                            </li>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                                <h3>Requirements:</h3>
+                                <ul>
+                                    <?php
+                                    $requirements = preg_split(
+                                        '/\r\n|\r|\n/',
+                                        $job['requirements']
+                                    );
+                                    ?>
 
-                <p id="l">
-                    The analyst supports the design and evaluation of digital
-                    transport systems, using operational data to improve traffic
-                    management, public transport coordination and mobility planning.
-                </p>
+                                    <?php foreach ($requirements as $item): ?>
+                                        <?php if (trim($item) !== ''): ?>
+                                            <li>
+                                                <?= htmlspecialchars(trim($item)) ?>
+                                            </li>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
 
-                <h3>Responsibilities include:</h3>
-                <ul>
-                    <li>Analyse traffic, fleet and public transport datasets.</li>
-                    <li>Develop and implement data-driven solutions to improve transport efficiency.</li>
-                    <li>Work with councils and transport operators to identify operational issues.</li>
-                    <li>Assist with system testing, data quality checks and project documentation.</li>
-                </ul>
+                <?php endforeach; ?>
 
-                <h3>Requirements:</h3>
-                <ul>
-                    <li>Degree in transport planning, data science, computer science or a related field.</li>
-                    <li>Experience with data analysis tools (e.g., Python, R, SQL).</li>
-                    <li>Strong problem-solving and communication skills.</li>
-                    <li>Ability to work independently and as part of a team.</li>
-                </ul>
-                </div>
-            </article>
-        </div>
+            <?php else: ?>
 
-        <div class="jo2_container">
-            <article class="box2">
-                <div class="job-text">
-                <h2 class="J">Job 2: Smart Energy Data Engineer.</h2>
+                <p>No jobs found matching your search.</p>
 
-                 <aside class="job-aside">
-        <img class="jo2_img" src="images/engineer.jpg" alt="Data engineer">
-        <p>Melbourne, VIC<br>AUD $100,000 to $125,000</p>
-    </aside>
-
-                <p><strong class="bold">Reports to:</strong> Digital Infrastructure Lead</p>
-
-                <p>
-                    The engineer develops data pipelines and monitoring integrations
-                    that help councils and energy partners understand energy
-                    consumption, monitor infrastructure performance and identify
-                    opportunities to improve efficiency.
-                </p>
-
-                <h3>Responsibilities include:</h3>
-                <ul>
-                    <li>Build and maintain data pipelines for energy monitoring platforms.</li>
-                    <li>Integrate data from meters, sensors and infrastructure systems.</li>
-                    <li>Validate data quality, reliability and system performance.</li>
-                    <li>Document technical designs and collaborate with software and infrastructure teams.</li>
-                </ul>
-
-                <h3>Requirements:</h3>
-                <ul>
-                    <li>Degree in computer science, data engineering or a related field.</li>
-                    <li>Practical knowledge of SQL and Python or a comparable programming language.</li>
-                    <li>Understanding of APIs, databases and data integration.</li>
-                    <li>Strong troubleshooting, documentation and teamwork skills.</li>
-                </ul>
-                </div>
-            </article>
-        </div>
+            <?php endif; ?>
 
         </section>
     </main>
