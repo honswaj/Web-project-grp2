@@ -15,17 +15,23 @@ $err = '';
 $statuses = ['New', 'Current', 'Final'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+
     if (!csrf_valid()) {
         $err = 'Invalid request.';
-    } elseif (isset($_POST['update']) && in_array($_POST['status'] ?? '', $statuses, true)) {
+    } elseif ($action === 'update' && in_array($_POST['status'] ?? '', $statuses, true)) {
         $stmt = db()->prepare('UPDATE eoi SET status = ? WHERE EOInumber = ?');
         $stmt->execute([$_POST['status'], (int)$_POST['eoi_id']]);
         $msg = 'Status updated.';
-    } elseif (isset($_POST['delete'])) {
+    } elseif ($action === 'delete') {
         $ref = strtoupper(trim($_POST['delete_job_ref'] ?? ''));
-        $stmt = db()->prepare('DELETE FROM eoi WHERE job_ref = ?');
-        $stmt->execute([$ref]);
-        $msg = "Deleted {$stmt->rowCount()} application(s) for {$ref}.";
+        if ($ref === '') {
+            $err = 'Please enter a Job Ref to delete.';
+        } else {
+            $stmt = db()->prepare('DELETE FROM eoi WHERE TRIM(UPPER(job_ref)) = ?');
+            $stmt->execute([$ref]);
+            $msg = "Deleted {$stmt->rowCount()} application(s) for {$ref}.";
+        }
     }
 }
 
@@ -37,7 +43,7 @@ $where  = [];
 $params = [];
 
 if ($jobRef !== '') {
-    $where[]  = 'job_ref = ?';
+    $where[]  = 'TRIM(UPPER(job_ref)) = ?';
     $params[] = $jobRef;
 }
 if ($firstName !== '') {
@@ -69,7 +75,10 @@ $pageStyles = ['styles/manage.css'];
   <main class="box">
     <div class="titleRow">
       <h1>Manage Expressions of Interest</h1>
-      <a href="logout.php" class="btn secondary">Log out</a>
+      <form method="post" action="logout.php">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn secondary">Log out</button>
+      </form>
     </div>
 
     <?php if ($msg): ?><p class="msg ok"><?= e($msg) ?></p><?php endif; ?>
@@ -78,7 +87,7 @@ $pageStyles = ['styles/manage.css'];
     <form method="get" action="manage.php" class="filters">
       <div class="field">
         <label for="job_ref">Job Ref</label>
-        <input type="text" id="job_ref" name="job_ref" value="<?= e($jobRef) ?>" maxlength="5">
+        <input type="text" id="job_ref" name="job_ref" value="<?= e($jobRef) ?>" maxlength="20">
       </div>
       <div class="field">
         <label for="first_name">First Name</label>
@@ -96,9 +105,10 @@ $pageStyles = ['styles/manage.css'];
 
     <form method="post" action="manage.php" class="deleteForm" onsubmit="return confirm('Delete all applications for this job reference?');">
       <?= csrf_field() ?>
+      <input type="hidden" name="action" value="delete">
       <label for="delete_job_ref">Delete all EOIs for Job Ref:</label>
-      <input type="text" id="delete_job_ref" name="delete_job_ref" maxlength="5" required>
-      <button type="submit" name="delete" class="danger">Delete</button>
+      <input type="text" id="delete_job_ref" name="delete_job_ref" maxlength="20" required>
+      <button type="submit" class="danger">Delete</button>
     </form>
 
     <div class="tableWrap">
@@ -129,13 +139,14 @@ $pageStyles = ['styles/manage.css'];
                 <td>
                   <form method="post" action="manage.php" class="statusForm">
                     <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="update">
                     <input type="hidden" name="eoi_id" value="<?= (int)$row['EOInumber'] ?>">
                     <select name="status">
                       <?php foreach ($statuses as $st): ?>
                         <option value="<?= $st ?>" <?= $row['status'] === $st ? 'selected' : '' ?>><?= $st ?></option>
                       <?php endforeach; ?>
                     </select>
-                    <button type="submit" name="update">Save</button>
+                    <button type="submit">Save</button>
                   </form>
                 </td>
               </tr>
