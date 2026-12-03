@@ -2,9 +2,11 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/schema.php';
 
+// Initialize secure session and ensure required database tables exist
 start_secure_session();
 ensure_schema();
 
+// Redirect users who are already logged in straight to the HR dashboard
 if (!empty($_SESSION['user_id'])) {
     header('Location: manage.php');
     exit;
@@ -14,12 +16,13 @@ $error = '';
 if (isset($_GET['expired'])) {
     $error = 'Your session expired. Please log in again.';
 }
-
+// I used AI to generate this part
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $locked = isset($_SESSION['lock_until']) && time() < $_SESSION['lock_until'];
 
     if ($locked) {
         $error = 'Too many failed attempts. Please wait a few minutes.';
+      // Reject requests missing a valid CSRF token
     } elseif (!csrf_valid()) {
         $error = 'Invalid request. Please try again.';
     } else {
