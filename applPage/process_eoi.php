@@ -42,23 +42,6 @@ $skillsLabels = array_map(
     fn(string $skill): string => $allowedSkills[$skill],
     $skills
 );
-// Postcode ranges per state.
-function postcode_matches_state(string $state, string $pc): bool
-{
-    $p2 = (int)substr($pc, 0, 2);
-    $p1 = (int)substr($pc, 0, 1);
-    switch ($state) {
-        case 'VIC': return in_array($p1, [3, 8], true);
-        case 'NSW': return in_array($p1, [1, 2], true);
-        case 'QLD': return in_array($p1, [4, 9], true);
-        case 'NT':  return $p1 === 0 && in_array($p2, [8, 9], true);
-        case 'WA':  return $p1 === 6;
-        case 'SA':  return $p1 === 5;
-        case 'TAS': return $p1 === 7;
-        case 'ACT': return $p1 === 0 && $p2 === 2;
-    }
-    return false;
-}
 
 // ---- Validation ----
 $errors = [];
@@ -104,8 +87,6 @@ if (!in_array($in['state'], $states, true)) {
 }
 if (!preg_match('/^[0-9]{4}$/', $in['postcode'])) {
     $errors[] = 'Postcode must be exactly 4 digits.';
-} elseif (in_array($in['state'], $states, true) && !postcode_matches_state($in['state'], $in['postcode'])) {
-    $errors[] = 'The postcode does not match the selected state.';
 }
 
 if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL) || strlen($in['email']) > 100) {
