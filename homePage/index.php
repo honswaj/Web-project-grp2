@@ -27,7 +27,6 @@ $logoClass = 'logo';
    <meta name="description" content="Home Page">
    <meta name="author" content="Tran Nam Anh - Elbosn">
    <?php include __DIR__ . '/../includes/head.inc'; ?>
-   <!-- References to Stylesheet -->
 
    <style>
       .logo {

@@ -16,10 +16,8 @@ ensure_schema();
 
 $pdo = db();
 
-// Retrieve search keyword
 $search = trim($_GET['search'] ?? '');
 
-// Retrieve jobs
 if ($search !== '') {
 
     $stmt = $pdo->prepare("

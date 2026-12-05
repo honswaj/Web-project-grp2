@@ -1,5 +1,5 @@
 <?php
-// Creates the eoi and users tables if they do not exist, and seeds the admin account.
+// we used ai to help find better and more efficient ways to create the schema file
 require_once __DIR__ . '/db.inc';
 
 function ensure_schema(): void
@@ -47,7 +47,6 @@ function ensure_schema(): void
         image_path VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
-    // First run only: create admin / admin for the marker.
     if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
         $stmt = $pdo->prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)');
         $stmt->execute(['admin', password_hash('admin', PASSWORD_DEFAULT)]);

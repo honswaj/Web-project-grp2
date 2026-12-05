@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/schema.php';
 
-// Initialize secure session and ensure required database tables exist
 start_secure_session();
 ensure_schema();
 
@@ -36,12 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Read and sanitize optional get search filters
+// we used ai to help us create a better search filter
 $jobRef    = strtoupper(trim($_GET['job_ref'] ?? ''));
 $firstName = trim($_GET['first_name'] ?? '');
 $lastName  = trim($_GET['last_name'] ?? '');
 
-// Dynamically build the WHERE clause with parameterized values to prevent SQL injection
 $where  = [];
 $params = [];
 
@@ -57,7 +55,6 @@ if ($lastName !== '') {
     $where[]  = 'last_name LIKE ?';
     $params[] = "%$lastName%";
 }
-// Fetch matching EOIs ordered newest first
 $sql = 'SELECT * FROM eoi' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY EOInumber DESC';
 $stmt = db()->prepare($sql);
 $stmt->execute($params);

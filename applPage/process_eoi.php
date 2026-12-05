@@ -1,15 +1,13 @@
 <?php
 require_once __DIR__ . '/../includes/schema.php';
 
-// Block direct URL access: must be a POST containing the form's fields.
+// blocking direct url access
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'
     || !isset($_POST['first_name'], $_POST['last_name'], $_POST['email'])) {
     header('Location: apply.php');
     exit;
 }
 
-// Trim whitespace and strip slashes. HTML is escaped with e() when output,
-// and the database is protected by prepared statements.
 function clean($v): string
 {
     return is_string($v) ? trim(stripslashes($v)) : '';
@@ -43,7 +41,7 @@ $skillsLabels = array_map(
     $skills
 );
 
-// ---- Validation ----
+// we used ai to help us create a more efficient validation system
 $errors = [];
 
 if (!preg_match('/^[A-Za-z0-9]{5}$/', $in['job_ref'])) {

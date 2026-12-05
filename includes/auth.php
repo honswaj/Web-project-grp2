@@ -9,14 +9,13 @@ function start_secure_session(): void
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
-        'httponly' => true,                  // JavaScript cannot read the session cookie
-        'samesite' => 'Lax',                 // cookie not sent on cross-site POSTs
+        'httponly' => true,                  
+        'samesite' => 'Lax',                 
         'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     session_start();
 }
 
-// Call at the top of any page that must be protected.
 function require_login(): void
 {
     start_secure_session();
@@ -24,7 +23,6 @@ function require_login(): void
         header('Location: login.php');
         exit;
     }
-    // Log out after 30 minutes of inactivity.
     if (isset($_SESSION['last_active']) && time() - $_SESSION['last_active'] > 1800) {
         session_unset();
         session_destroy();
@@ -53,7 +51,6 @@ function csrf_valid(): bool
         && hash_equals($_SESSION['csrf'], (string)$_POST['csrf']);
 }
 
-// Escape text for safe output into HTML.
 function e($value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');

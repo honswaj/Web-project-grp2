@@ -2,11 +2,9 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/schema.php';
 
-// Initialize secure session and ensure required database tables exist
 start_secure_session();
 ensure_schema();
 
-// Redirect users who are already logged in straight to the HR dashboard
 if (!empty($_SESSION['user_id'])) {
     header('Location: manage.php');
     exit;
@@ -22,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($locked) {
         $error = 'Too many failed attempts. Please wait a few minutes.';
-      // Reject requests missing a valid CSRF token
     } elseif (!csrf_valid()) {
         $error = 'Invalid request. Please try again.';
     } else {
@@ -33,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
-        // Verify against a dummy hash when the user doesn't exist, so timing doesn't reveal it.
+      
         $hash = $user['password_hash'] ?? '$2y$10$usesomesillystringforsalt.abcdefghijklmnopqrstuv';
 
         if (password_verify($password, $hash) && $user) {
-            session_regenerate_id(true);          // prevents session fixation
+            session_regenerate_id(true);          
             $_SESSION['user_id']     = (int)$user['id'];
             $_SESSION['last_active'] = time();
             unset($_SESSION['fails'], $_SESSION['lock_until']);
@@ -46,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $_SESSION['fails'] = ($_SESSION['fails'] ?? 0) + 1;
-        if ($_SESSION['fails'] >= 5) {            // lock for 5 minutes after 5 failures
+        if ($_SESSION['fails'] >= 5) {            // i used ai to help me create the 5 second lock due to bugs
             $_SESSION['lock_until'] = time() + 300;
             $_SESSION['fails'] = 0;
         }

@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 01, 2026 at 05:53 AM
+-- Generation Time: Dec 05, 2026 at 08:37 AM
 -- Server version: 10.11.16-MariaDB
--- PHP Version: 8.3.36
+-- PHP Version: 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -45,7 +45,15 @@ INSERT INTO `contributions` (`id`, `member_id`, `description`) VALUES
 (5, 3, 'Responsible for the \'About\' page.'),
 (6, 3, 'Established the design of the website.'),
 (7, 4, 'Responsible for the \'Jobs\' page.'),
-(8, 4, 'Your second line here.');
+(8, 4, 'Your second line here.'),
+(9, 1, 'Completed the process_eoi.php.'),
+(10, 2, 'Completed the index.php.'),
+(11, 3, 'Created the include files.'),
+(12, 4, 'Completed the jobs.php.'),
+(13, 1, 'Completed the login.php.'),
+(14, 3, 'Completed the contributions database.'),
+(15, 3, 'Completed the login.php.'),
+(16, 1, 'Created the auth.php.');
 
 -- --------------------------------------------------------
 
@@ -75,6 +83,27 @@ CREATE TABLE `eoi` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `jobs`
+--
+
+CREATE TABLE `jobs` (
+  `job_id` int(10) UNSIGNED NOT NULL,
+  `job_ref` char(5) NOT NULL,
+  `job_title` varchar(150) NOT NULL,
+  `location` varchar(100) NOT NULL,
+  `salary_min` int(11) NOT NULL,
+  `salary_max` int(11) NOT NULL,
+  `currency` varchar(10) DEFAULT 'AUD',
+  `reports_to` varchar(100) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `responsibilities` text DEFAULT NULL,
+  `requirements` text DEFAULT NULL,
+  `image_path` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `members`
 --
 
@@ -88,7 +117,7 @@ CREATE TABLE `members` (
 --
 
 INSERT INTO `members` (`id`, `name`) VALUES
-(1, 'Minh'),
+(1, 'Dinh Minh'),
 (2, 'Nam Anh'),
 (3, 'Chau Anh'),
 (4, 'Tuan Anh');
@@ -110,7 +139,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password_hash`) VALUES
-(1, 'admin', '$2y$10$BZk6VdfIOHdfdCY7YSXpm.JtL8/jCHbKtUqgXwPC7nwW2vZXnxcZK');
+(1, 'admin', '$2y$12$AlVGHk5/qpix8ms0Fi5Cse8oC7u/DKDKvCr7BqY4x.y8Pj0gQB3om');
 
 --
 -- Indexes for dumped tables
@@ -129,6 +158,13 @@ ALTER TABLE `contributions`
 ALTER TABLE `eoi`
   ADD PRIMARY KEY (`EOInumber`),
   ADD KEY `job_ref` (`job_ref`);
+
+--
+-- Indexes for table `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`job_id`),
+  ADD UNIQUE KEY `job_ref` (`job_ref`);
 
 --
 -- Indexes for table `members`
@@ -151,13 +187,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `contributions`
 --
 ALTER TABLE `contributions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
   MODIFY `EOInumber` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `jobs`
+--
+ALTER TABLE `jobs`
+  MODIFY `job_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `members`
@@ -185,22 +227,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
--- --------------------------------------------------------
-
---
--- Table structure for table `jobs`
---
-CREATE TABLE jobs (
-    job_id INT AUTO_INCREMENT PRIMARY KEY,
-    job_ref CHAR(5) NOT NULL UNIQUE,
-    job_title VARCHAR(150) NOT NULL,
-    location VARCHAR(100) NOT NULL,
-    salary_min INT NOT NULL,
-    salary_max INT NOT NULL,
-    currency VARCHAR(10) DEFAULT 'AUD',
-    reports_to VARCHAR(100),
-    description TEXT,
-    responsibilities TEXT,
-    requirements TEXT,
-    image_path VARCHAR(255)
-);
